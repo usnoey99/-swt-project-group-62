@@ -1,0 +1,8 @@
+Hello World:
+  tags:
+    - docker
+  image: registry.git.rwth-aachen.de/monticore/container-registry/gradle:7.4.2-jdk11
+  script:
+    - echo "Heamin An"
+    - echo "Yeon Su Kang"
+    - echo "Sergio Kotini"
