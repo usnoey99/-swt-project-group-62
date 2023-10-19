@@ -10,7 +10,7 @@ Dipl.-Inform. Deni Raco<br>
 
 ## Aufgabe 0.1
 
-> **DEADLINE**: TBD
+> **DEADLINE**: Donnerstag, 19.10.2023 um 08:00
 
 Loggen Sie sich auf der Gitlab-Instanz der RWTH Aachen ein. Sie können dazu das
 Single Sign-On der RWTH verwenden: https://git.rwth-aachen.de/
@@ -23,16 +23,22 @@ Anzeigenamen. Die Kennung beginnt mit einem `@`.
 > 
 > <img src="screenshots/gitlab-kennung.png" width=50%/>
 
-Nehmen Sie an der Umfrage zur Gruppenbildung auf Moodle teil. Sie benötigen dazu
-ihre Gitlab-Kennung und einen gemeinsamen Gruppennamen. Das System wird Sie nach
-Ablauf der Deadline automatisch zuteilen.
+
+1. Nehmen Sie an der Umfrage zur Kennungsmitteilung für Elektronische Abgaben
+auf Moodle teil. Sie benötigen dazu ihre Gitlab-Kennung.
+1. Melden Sie sich dann ebenfalls in Moodle in der Gruppenverwaltung
+"Übungsgruppen" für eine Gruppe an.
+
+Nach Ablauf der ersten Deadline wird Ihnen ein Gitlab-Projekt zugeteilt, in dem
+Sie die folgenden Aufgaben bearbeiten können.
 
 ## Vorraussetzung für die weiteren Aufgaben
 
 1. Konsole verfügbar (Bash, Tcsh, Powershell, Cygwin o.Ä.)
 1. Git installiert & auf dem Pfad (`$PATH`)
 
-Testen Sie Ihre Installation, indem Sie folgende Kommandos in die Konsole Ihrer Wahl eingeben und die Versionsnummern prüfen:
+Testen Sie Ihre Installation, indem Sie folgende Kommandos in die Konsole Ihrer
+Wahl eingeben und die Versionsnummern prüfen:
 
 ```bash
 git --version
@@ -45,9 +51,9 @@ $ git --version
 git version 2.30.0
 ```
 
-## Aufgabe 0.2 (3 Punkt)
+## Aufgabe 0.2 (3 Punkte)
 
-> **DEADLINE**: TBD
+> **DEADLINE**: Dienstag, 24.10.2023 um 16:00
 
 Nachdem die Gruppenzuweisung erfolgt ist, hat das System für Sie ein
 Gitlab-Projekt angelegt. Sie finden Ihre Projekt auf der
@@ -71,7 +77,7 @@ Fähigkeit etwas zu committen. In allen anderen Aufgaben zählt nur das Ergebnis
 
 ## Aufgabe 0.3 (3 Punkte)
 
-> **DEADLINE**: TBD
+> **DEADLINE**: Dienstag, 24.10.2023 um 16:00
 
 Zur Qualitätssicherung ihrer Abgaben können Sie sich durch Gitlab's
 Automatisierung unterstützen lassen. Gitlab organisiert seine Automatisierung,
