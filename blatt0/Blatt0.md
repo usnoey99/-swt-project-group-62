@@ -106,7 +106,7 @@ sind *Wildcards* für Dateien (`*`) und Pfad (`**`).
 Sie finden eine Übersicht der Pipelines unter dem Reiter "CI/CD" in Ihrem
 Gitlab-Projekt. Der Direktlink dorthin lautet:
 
-> https://git.rwth-aachen.de/se-student/ws2324/lectures/swt/project-group-${ID}/-/pipelines
+> https://git.rwth-aachen.de/se-student/ws2324/lectures/swt/project-group-62/-/pipelines
 
 Dort sehen Sie, dass die letzte Pipeline gescheitert ist. Beispielbild:
 

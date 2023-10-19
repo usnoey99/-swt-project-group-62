@@ -1,5 +1,5 @@
 <!-- (c) https://github.com/MontiCore/monticore -->
-# Softwaretechnik - Projekt für die elektronischen Abgaben von Gruppe ${ID}
+# Softwaretechnik - Projekt für die elektronischen Abgaben von Gruppe 62
 
 RWTH Aachen University - Lehrstuhl für Software Engineering
 
