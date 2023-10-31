@@ -1,3 +1,5 @@
+# (c) https://github.com/MontiCore/monticore
+
 # Teil von Blatt 0 ist es einen eigenen Job zu definieren
 Blatt 0:
   trigger:
@@ -5,3 +7,11 @@ Blatt 0:
   rules:
     - changes:
         - blatt0/**/*
+
+# Teil von Blatt 2 ist es eigene Jobs zu definieren
+Blatt 2:
+  trigger:
+    include: blatt2/.gitlab-ci.yml
+  rules:
+    - changes:
+        - blatt2/**/*
