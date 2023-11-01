@@ -1,11 +1,15 @@
 /* (c) https://github.com/MontiCore/monticore */
 import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class MyFirstTest {
 
-  /** 
+/** 
    * Überprüft die korrekte Funktionsweise der Berechnung der transitiven
    * Hülle anhand eines simplen Beispiels.
    */
@@ -19,8 +23,12 @@ public class MyFirstTest {
         m.add(new ArrayList<>(List.of(false, true)));
         m.add(new ArrayList<>(List.of(true, false)));
 
+        List<List<Boolean>> solution_of_m = new ArrayList<>();
+        solution_of_m.add(new ArrayList<>(List.of(true, true)));
+        solution_of_m.add(new ArrayList<>(List.of(true, true)));
+
         var t = new TransitiveClosure();
-        System.out.println(t.closure(m));
+        assertEquals((t.closure(m)), solution_of_m);
   }
 
 }
