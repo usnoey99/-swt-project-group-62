@@ -1,4 +1,5 @@
 Kompilieren mit Gradle:
   image: registry.git.rwth-aachen.de/monticore/container-registry/gradle:7.4.2-jdk11
   script:
-    - blatt2/ gradle compileJava
+    - cd blatt2
+    - gradle compileJava
