@@ -1,0 +1,17 @@
+/* (c) https://github.com/MontiCore/monticore */
+pluginManagement {
+  repositories {
+    // Hier bezieht Gradle das UMLp-Plugin
+    maven {
+      credentials.username mavenUser
+      credentials.password mavenPassword
+      url repo
+    }
+    // Hier bezieht Gradle die restlichen Plugins
+    gradlePluginPortal()
+
+    // for the native image build
+    maven { url "https://repo.spring.io/snapshot" }
+    maven { url "https://repo.spring.io/milestone" }
+  }
+}

@@ -15,3 +15,24 @@ Blatt 2:
   rules:
     - changes:
         - blatt2/**/*
+
+# Als Teil von Blatt 4 haben wir einen Job für Sie bereitgestellt
+# Der Job baut eine lauffähige Applikation aus dem Modell in Blatt 4, die dann
+# von einem SE-Server gehostet wird. Unter der folgenden URL ist diese
+# Applikation nach einigen Minuten erreichbar:
+# https://studentprojects.se-rwth.de/swt2324/89352/
+Automatische Bereitstellung für Blatt 4:
+  stage: deploy
+  image: registry.git.rwth-aachen.de/monticore/container-registry/gradle:7-native-image
+  before_script:
+    - export GRADLE_USER_HOME=`pwd`/.gradle
+  script:
+    - cd blatt4/scripts
+    - gradle build --refresh-dependencies $GRADLE_OPTS
+    - "gradle -P springAot=true :jib \
+        -Djib.to.image=$CI_REGISTRY_IMAGE:latest \
+        -Djib.to.auth.username=$CI_REGISTRY_USER  \
+        -Djib.to.auth.password=$CI_REGISTRY_PASSWORD "
+  rules:
+    - changes:
+        - blatt4/**/*
