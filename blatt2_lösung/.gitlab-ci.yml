@@ -1,0 +1,7 @@
+Gradle Test:
+  image: registry.git.rwth-aachen.de/monticore/container-registry/gradle:7.4.2-jdk11
+  tags:
+    - docker
+  script:
+    - cd blatt1
+    - gradle test
