@@ -1,14 +1,38 @@
 /* (c) https://github.com/MontiCore/monticore */
 umlp Verwaltung {
 
-  class Person {
-    int age;
+  abstract class Person {
+    String name;
   }
 
-  class Paper {
-    List<String> lines;
+  class Student extends Person {
+    int matrikelnummer;
   }
 
-  association [1] Person -> (owns) Paper [*];
+  class Mitarbeiter extends Person {
+    String kennung;
+  }
+
+  class Veranstaltung {
+    private String name;
+    private int teilnehmerzahl;
+  }
+
+  class Vorlesung extends Veranstaltung {
+
+  }
+
+  class Seminar extends Veranstaltung {
+
+  }
+
+  class Raum {
+    int raumNummer;
+    int anzahlPlaetze;
+  }
+
+  association [*] Student -> (nimmtTeil) Veranstaltung [*];
+  association [*] Veranstaltung -> Raum [1..*];
+  association [1..*] Mitarbeiter -> (betreut) Veranstaltung [1];
 
 }
