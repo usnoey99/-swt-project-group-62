@@ -1,0 +1,36 @@
+/* (c) https://github.com/MontiCore/monticore */
+umlp Verwaltung {
+
+  class Veranstaltungssystem;
+
+  class Student {
+    String name;
+    int matrikelnummer;
+  }
+
+  class Mitarbeiter {
+    String name;
+    String kennung;
+  }
+
+  composition Veranstaltungssystem -> Student [*];
+  composition Veranstaltungssystem -> Mitarbeiter [*];
+
+  class Raum {
+    int raumNummer;
+    int anzahlPlaetze;
+  }
+
+  association [1] Veranstaltungssystem -> (verwaltet) Raum [*];
+
+  class Veranstaltung {
+    String name;
+    int teilnehmerzahl;
+  }
+
+  composition Veranstaltungssystem -> Veranstaltung [*];
+  association [*] Veranstaltung -> Raum [1..*];
+  association [1..*] Mitarbeiter -> (betreut) Veranstaltung;
+  association [*] Student -> (nimmtTeil) Veranstaltung [*];
+
+}
