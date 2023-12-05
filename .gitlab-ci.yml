@@ -36,3 +36,22 @@ Automatische Bereitstellung für Blatt 4:
   rules:
     - changes:
         - blatt4/**/*
+
+# Siehe "Bereitstellung für Blatt 4". Achten Sie darauf nicht beide Jobs
+# gleichzeitig auszulösen. Sonst funktioniert die Bereitstellung nicht. Es kann
+# jeweils nur ein System bereitgestellt werden.
+Automatische Bereitstellung für Blatt 6:
+  stage: deploy
+  image: registry.git.rwth-aachen.de/monticore/container-registry/gradle:7-native-image
+  before_script:
+    - export GRADLE_USER_HOME=`pwd`/.gradle
+  script:
+    - cd blatt6/scripts
+    - gradle build --refresh-dependencies $GRADLE_OPTS
+    - "gradle -P springAot=true :jib \
+        -Djib.to.image=$CI_REGISTRY_IMAGE:latest \
+        -Djib.to.auth.username=$CI_REGISTRY_USER  \
+        -Djib.to.auth.password=$CI_REGISTRY_PASSWORD "
+  rules:
+    - changes:
+        - blatt6/**/*

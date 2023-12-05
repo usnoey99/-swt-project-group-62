@@ -1,0 +1,158 @@
+/* (c) https://github.com/MontiCore/monticore */
+// Allows google jib to build a container with native-image
+buildscript {
+  dependencies {
+    classpath('com.google.cloud.tools:jib-native-image-extension-gradle:0.1.0')
+  }
+}
+
+plugins {
+  id "java"
+  id "application"
+
+  // UMLp and webservers
+  id "de.rwth.se.umlp-tool" version "${mc_version}"
+  id "io.spring.dependency-management" version "1.0.11.RELEASE"
+  id "org.springframework.boot" version "${spring_version}"
+  
+  // Containerization
+  id "com.google.cloud.tools.jib" version "3.2.1"
+  // The aot plugin is loaded but not applied, since we only sometimes want to build a native executable
+  id 'org.springframework.experimental.aot' version '0.12.2' apply false
+}
+
+// If springAot is set, a container with a native executable is build using ahead of time compilation
+// which reduces the ram used when the system is idle
+if(getProperty("springAot").equals("true")) {
+  apply plugin: "org.springframework.experimental.aot"
+}
+
+repositories {
+  maven {
+    credentials.username mavenUser
+    credentials.password mavenPassword
+    url repo
+  }
+}
+
+application {
+  mainClass = "${mainServerClass}"
+}
+mainClassName = application.mainClass
+
+dependencies {
+  // UMLp Run-Time Environment
+  implementation("umlp:umlp-rte:${mc_version}") {
+    exclude group: "org.slf4j", module: "slf4j-simple"
+  }
+
+  // In-memory database written in Java
+  implementation "com.h2database:h2:2.1.214"
+
+  // Enables Hot-Reload
+  compileOnly("org.springframework.boot:spring-boot-devtools:$spring_version")
+
+  implementation(group: "org.springframework.boot", 
+    name: "spring-boot-starter-web", version: spring_version)
+  implementation(group: "org.springframework.boot", 
+    name: "spring-boot-starter-websocket", version: spring_version)
+  implementation(group: "org.springframework.boot", 
+    name: "spring-boot-starter-webflux", version: spring_version)
+  implementation(group: "org.springframework.shell", 
+    name: "spring-shell-starter", version: spring_shell_version)
+
+  // Netty Dns Compatibility for MacOS
+  // Not needed for linux based container
+  if(!getProperty("springAot").equals("true")) {
+    runtimeOnly "io.netty:netty-all:4.1.89.Final"
+  }
+}
+
+/**
+ * Generates a Java backend from UMLp models
+ */
+task generateJavaCode(type: UMLPBackendTask) {
+  input = file(umlpModel)
+  hwcDir = layout.projectDirectory.dir("..").dir("code")
+  //tmplDir = layout.projectDirectory.dir("templates")
+  outputDir = layout.buildDirectory.dir("umlp-backend")
+  configTemplate = "umlp/UMLPConfig4teaching.ftl"
+  useSpring.set(true)
+}
+
+/**
+ * Starts the backend attached to standard input
+ */
+task runShellApi(type: org.springframework.boot.gradle.tasks.run.BootRun) {
+  classpath = sourceSets.main.runtimeClasspath
+  mainClass = "${mainShellClass}"
+  standardInput = System.in
+}
+
+/**
+ * Starts the backend attached to a webserver
+ */
+task runServer {
+  dependsOn(bootRun {
+    systemProperty "spring.shell.interactive.enabled", "false"
+  })
+}
+
+/**
+ * Builds a Docker image of the application. This image is published to the
+ * registry by the CI and then automatically deployed by an SE server.
+ */
+jib {
+  container {
+    mainClass = "${mainServerClass}"
+  }
+
+  // If springAot is set, build the container with the native-image executable
+  if(getProperty("springAot").equals("true")) {
+    // Native image
+    pluginExtensions {
+      pluginExtension {
+        implementation = 'com.google.cloud.tools.jib.gradle.extension.nativeimage.JibNativeImageExtension'
+        properties = [
+            imageName: 'scripts'
+        ]
+      }
+    }
+  }
+}
+if(getProperty("springAot").equals("true")) {
+  tasks.jib.dependsOn tasks.nativeBuild
+}
+
+sourceSets {
+  // Add generated UMLp backend to sources
+  main.java.srcDirs = [
+    generateJavaCode.getOutputDir(),
+    "../code"
+  ]
+  // "code"
+  // Add generated resources (e.g. html & sql files) to JAR
+  main.resources.srcDirs = [
+    generateJavaCode.getOutputDir().dir("resources"), "config"
+  ]
+}
+
+// If springAot is set, configure the native-image build system
+if(getProperty("springAot").equals("true")) {
+  // Extra config for native image
+  repositories {
+    maven { url "https://repo.spring.io/snapshot" }
+    maven { url "https://repo.spring.io/milestone" }
+  }
+  springAot {
+    mainClass = "${mainServerClass}"
+  }
+  def nativeImageBuildArgs = [
+      "--initialize-at-build-time=org.slf4j.impl.SimpleLogger,org.slf4j.LoggerFactory,org.slf4j.simple.SimpleLogger,org.slf4j.impl.StaticLoggerBinder",
+      "-H:IncludeResources=\"/.*\"",
+      "-march=compatibility"
+  ]
+  graalvmNative.binaries.main {
+    buildArgs(nativeImageBuildArgs)
+  }
+}
