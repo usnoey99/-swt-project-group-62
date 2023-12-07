@@ -1,8 +1,25 @@
 /* (c) https://github.com/MontiCore/monticore */
 classdiagram Library {
 
-  class Book;
+  class Book{
+    String title
+    java.time.LocalDate borrowDate;
+    / java.time.LocalDate dueDate
+  };
 
-  class Person;
+  class Person{
+    int age;
+    String firstname;
+    String lastname;
+    / String fullname;
   
+  };
+
+  class Address{
+    String street;
+  }
+  
+  association [1] Person -> (borrows) Book [*];
+  association [1] Person -> (mainResidence) Address [1];
+
 }
