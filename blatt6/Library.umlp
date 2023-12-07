@@ -4,14 +4,14 @@ classdiagram Library {
   class Book{
     String title
     java.time.LocalDate borrowDate;
-    / java.time.LocalDate dueDate
+    _derived_ java.time.LocalDate dueDate
   };
 
   class Person{
     int age;
     String firstname;
     String lastname;
-    / String fullname;
+    _derived_ String fullname;
   
   };
 
