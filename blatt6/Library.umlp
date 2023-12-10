@@ -12,12 +12,11 @@ classdiagram Library {
     String firstname;
     String lastname;
     _derived_ String fullname;
-  
   };
 
   class Address{
     String street;
-  }
+  };
   
   association [1] Person -> (borrows) Book [*];
   association [1] Person -> (mainResidence) Address [1];
