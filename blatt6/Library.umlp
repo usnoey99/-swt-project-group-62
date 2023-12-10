@@ -2,21 +2,21 @@
 classdiagram Library {
 
   class Book{
-    String title
+    String title;
     java.time.LocalDate borrowDate;
-    _derived_ java.time.LocalDate dueDate
-  };
+    /java.time.LocalDate dueDate;
+  }
 
   class Person{
     int age;
     String firstname;
     String lastname;
-    _derived_ String fullname;
-  };
+    /String fullname;
+  }
 
   class Address{
     String street;
-  };
+  }
   
   association [1] Person -> (borrows) Book [*];
   association [1] Person -> (mainResidence) Address [1];
