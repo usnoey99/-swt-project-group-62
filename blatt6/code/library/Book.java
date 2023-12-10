@@ -4,10 +4,10 @@ public class Book extends BookTOP {
 
   // Nach Bearbeitung von Aufgabe 6.3 die folgende Zeile einkommentieren:
   @Override
-  public java.time.LocalDate getDueDate () {
+  public java.time.LocalDate getDueDate() {
     // Aufgabe 6.4: Hier korrekte Implementierung liefern
 
-    return borrowDate.plusMonths(3);
+    return getBorrowDate().plusMonths(3);
   }
 
 }

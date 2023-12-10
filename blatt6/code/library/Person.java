@@ -4,9 +4,9 @@ public class Person extends PersonTOP {
 
   // Nach Bearbeitung von Aufgabe 6.3 die folgende Zeile einkommentieren:
   @Override
-  public String getFullname () {
+  public String getFullname() {
     // Aufgabe 6.4: Hier korrekte Implementierung liefern
-
-    return firstname + " " + lastname;
+    
+    return getFirstname() + " " + getLastname();
   }
 }
