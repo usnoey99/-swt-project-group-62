@@ -4,7 +4,7 @@ classdiagram Library {
   class Book{
     String title;
     java.time.LocalDate borrowDate;
-    /java.time.LocalDate dueDate;
+    /java.time.LocalDate dueDateg;
   }
 
   class Person{
