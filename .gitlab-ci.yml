@@ -55,3 +55,11 @@ Automatische Bereitstellung für Blatt 6:
   rules:
     - changes:
         - blatt6/**/*
+
+# Teil von Blatt 7 ist es einen eigenen Job zu definieren
+Blatt 7:
+  trigger:
+    include: blatt7/.gitlab-ci.yml
+  rules:
+    - changes:
+        - blatt7/**/*
