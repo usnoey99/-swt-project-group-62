@@ -7,7 +7,8 @@ public class GcdTest {
 
   @Test
   public void testGcd() {
-    assertEquals(1, new Gcd().gcd(0,1));
+    assertEquals(5, new Gcd().gcd(5,10));
+    assertEquals(10, new Gcd().gcd(0,10));
   }
 
 }
