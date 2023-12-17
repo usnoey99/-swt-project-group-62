@@ -19,6 +19,12 @@ dependencies {
     testImplementation('org.junit.jupiter:junit-jupiter')
 }
 
+repositories {
+  maven {
+    url = "https://nexus.se.rwth-aachen.de/content/groups/public"
+  }
+}
+
 group = "blatt7"
 version = "3.0.17"
         
