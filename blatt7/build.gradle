@@ -12,12 +12,20 @@ ext {
 
 dependencies {
     implementation "com.google.guava:guava:$guava_version"
-    //testImplementation "junit:junit:$junit_version"
-    testImplementation(platform('org.junit:junit-bom:5.10.0'))
-    testImplementation('org.junit.jupiter:junit-jupiter')
+    testImplementation "junit:junit:$junit_version"
 }
 
 group = "blatt7"
 version = "3.0.17"
         
 java.sourceCompatibility = "17.0.9"
+
+test {
+  // Verwende JUnit
+  useJUnitPlatform()
+
+  // Produziere eine Ausgabe für die folgenden Events
+  testLogging {
+    events "PASSED", "SKIPPED", "FAILED", "STANDARD_OUT", "STANDARD_ERROR"
+  }
+}
