@@ -38,7 +38,7 @@ public class TransitiveClosureTest {
     mp2.put(4, 5);
     mp2.put(5, 4);
     
-    assertEquals(mp2, new TransitiveClosure().TransitiveClosureTest(mp));
+    assertEquals(mp2, new TransitiveClosure().closure(mp));
   }
 
 }
