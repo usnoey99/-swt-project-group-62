@@ -3,6 +3,9 @@ plugins {
   id 'jacoco'
 }
 
+sourceSets.main.java.srcDirs = ["code"]
+sourceSets.test.java.srcDirs = ["test"]
+
 ext {
   guava_version = "32.1.2-jre"
   junit_version = "5.10.0"
