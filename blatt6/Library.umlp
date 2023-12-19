@@ -19,6 +19,6 @@ classdiagram Library {
   }
   
   association [1] Person -> (borrows) Book [*];
-  association [1] Person -> (mainResidence) Address [1];
+  association [*] Person -> (mainResidence) Address [1];
 
 }
