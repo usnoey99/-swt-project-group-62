@@ -1,9 +1,9 @@
 Coverage Report:
   stage: test
   image: registry.git.rwth-aachen.de/monticore/container-registry/gradle:7.4.2-jdk11
-  artifacts:
-    paths:
-      - build/reports/jacoco
   script: 
     - cd blatt7
     - gradle test
+  artifacts:
+    paths:
+      - build/reports/jacoco
