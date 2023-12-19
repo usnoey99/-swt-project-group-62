@@ -13,7 +13,7 @@ ext {
 }
 
 dependencies {
-    implementation "com.google.guava:guava:${guava_version}"
+    implementation("com.google.guava:guava:${guava_version}")
     //testImplementation "junit:junit:$junit_version"
     testImplementation(platform('org.junit:junit-bom:5.10.0'))
     testImplementation('org.junit.jupiter:junit-jupiter')
