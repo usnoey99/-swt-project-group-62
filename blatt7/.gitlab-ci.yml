@@ -6,4 +6,4 @@ Coverage Report:
     - gradle test
   artifacts:
     paths:
-      - ./build/reports/jacoco
+      - blatt7/build/reports/jacoco
