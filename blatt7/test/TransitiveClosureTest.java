@@ -9,7 +9,7 @@ import com.google.common.collect.ArrayListMultimap;
 
 public class TransitiveClosureTest {
 
-  //@Test
+  @Test
   public static void main(String[] args) {
     
     Multimap <Integer, Integer> mp = ArrayListMultimap.create();

@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 public class KnapsackTest {
 
-  //@Test
+  @Test
   public void testKnapsack() {
     List<Integer> x = List.of(1, 2, 3, 4, 5);
     List<Integer> y = List.of(4, 5, 6, 7, 8);
