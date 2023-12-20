@@ -9,14 +9,11 @@ sourceSets.test.java.srcDirs = ["test"]
 ext {
   guava_version = "32.1.2-jre"
   junit_version = "5.10.0"
-
 }
 
 dependencies {
     implementation("com.google.guava:guava:${guava_version}")
-    //testImplementation "junit:junit:$junit_version"
-    testImplementation(platform('org.junit:junit-bom:5.10.0'))
-    testImplementation('org.junit.jupiter:junit-jupiter')
+    testImplementation("org.junit.jupiter:junit-jupiter:$junit_version")
 }
 
 repositories {
@@ -25,10 +22,12 @@ repositories {
   }
 }
 
-group = "blatt7"
-version = "3.0.17"
-        
-//java.sourceCompatibility = "17.0.9"
+group = "de.beispiel"
+version = "1.0-SNAPSHOT"
+description = "theoretische-probleme"
+java.sourceCompatibility = JavaVersion.VERSION_11
+
+
 
 test {
   // Verwende JUnit
