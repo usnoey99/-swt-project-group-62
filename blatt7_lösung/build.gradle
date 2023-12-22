@@ -1,0 +1,34 @@
+/* (c) https://github.com/MontiCore/monticore */
+plugins {
+  id 'java'
+  id 'jacoco'
+}
+
+group = 'de.beispiel'
+version = '1.0-SNAPSHOT'
+description = 'theoretische-probleme'
+java.sourceCompatibility = JavaVersion.VERSION_11
+
+sourceSets.main.java.srcDirs = ["code"]
+sourceSets.test.java.srcDirs = ["test"]
+
+repositories {
+  maven {
+    url = uri("https://nexus.se.rwth-aachen.de/content/groups/public")
+  }
+}
+
+ext {
+  guavaVersion = '32.1.2-jre'
+  junitVersion = '5.10.0'
+}
+
+dependencies {
+  implementation "com.google.guava:guava:$guavaVersion"
+  testImplementation(platform('org.junit:junit-bom:5.10.0'))
+  testImplementation('org.junit.jupiter:junit-jupiter')
+}
+
+test {
+  useJUnitPlatform()
+}

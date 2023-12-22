@@ -1,0 +1,20 @@
+Test mit Maven:
+  image: registry.git.rwth-aachen.de/monticore/container-registry/maven:3-jdk-11
+  script:
+    - cd blatt7_lösung
+    - mvn test 
+
+Test mit Gradle:
+  image: registry.git.rwth-aachen.de/monticore/container-registry/gradle:7.4.2-jdk11
+  script:
+    - cd blatt7_lösung
+    - gradle test
+
+Coverage Report:
+  image: registry.git.rwth-aachen.de/monticore/container-registry/gradle:7.4.2-jdk11
+  script:
+    - cd blatt7_lösung
+    - gradle test jacocoTestReport
+  artifacts:
+    paths:
+      - blatt7_lösung/build/reports/jacoco/test/html
