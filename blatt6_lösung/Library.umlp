@@ -1,0 +1,23 @@
+/* (c) https://github.com/MontiCore/monticore */
+umlp Library {
+
+  class Book {
+    String title;
+    java.time.LocalDate borrowDate;
+    /java.time.LocalDate dueDate;
+  }
+
+  class Person {
+    int age;
+    String firstname;
+    String lastname;
+    /String fullname;
+  }
+
+  class Address {
+    String street;
+  }
+
+  association borrows [1] Person -> Book [*];
+  association mainResidence [*] Person -> Address [1];
+}
